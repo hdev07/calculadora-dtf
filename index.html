@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Precios DTF Simplificada</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>💰 Calculadora de Precios DTF</h1>
+      <p class="subtitle">Calculadora simplificada para impresión DTF - Múltiples diseños por playera</p>
+    </header>
+
+    <div class="main-content">
+      <!-- Panel de Inputs -->
+      <div class="input-panel">
+        <!-- 1. PRENDA BASE -->
+        <section class="card">
+          <h2>👕 1. Prenda Base</h2>
+          <div class="form-group">
+            <label for="costo-prenda">Costo de la prenda sin estampar (MXN)</label>
+            <input type="number" id="costo-prenda" value="80" step="0.01" min="0">
+            <small>Precio que pagas a tu proveedor por la playera en blanco</small>
+          </div>
+        </section>
+
+        <!-- 2. CÁLCULO DE IMPRESIÓN DTF -->
+        <section class="card card-highlighted">
+          <h2>🎨 2. Cálculo de Impresión DTF</h2>
+
+          <!-- Película DTF -->
+          <div class="subsection">
+            <h3>📏 Película DTF - Configuración General</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="precio-metro-dtf">Precio por metro lineal (MXN)</label>
+                <input type="number" id="precio-metro-dtf" value="200" step="0.01" min="0">
+                <small>Ejemplo: $200/metro de rollo DTF</small>
+              </div>
+              <div class="form-group">
+                <label for="ancho-rollo-dtf">Ancho del rollo (cm)</label>
+                <input type="number" id="ancho-rollo-dtf" value="58" step="1" min="1">
+                <small>Típico: 30cm o 60cm</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Diseños por Ubicación -->
+          <div class="subsection">
+            <h3>🎨 Diseños por Ubicación</h3>
+            <small class="info-text" style="margin-bottom: 15px; display: block;">Activa solo los diseños que lleva la
+              playera</small>
+
+            <!-- Diseño Frontal -->
+            <div class="diseno-ubicacion">
+              <div class="ubicacion-header">
+                <input type="checkbox" id="tiene-diseno-frontal" checked>
+                <label for="tiene-diseno-frontal" class="ubicacion-label">🔵 Diseño Frontal</label>
+              </div>
+              <div class="ubicacion-inputs" id="inputs-frontal">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="ancho-frontal">Ancho (cm)</label>
+                    <input type="number" id="ancho-frontal" value="20" step="0.1" min="0">
+                  </div>
+                  <div class="form-group">
+                    <label for="alto-frontal">Alto (cm)</label>
+                    <input type="number" id="alto-frontal" value="25" step="0.1" min="0">
+                  </div>
+                </div>
+                <div class="cost-mini-result">
+                  <span>Costo película frontal:</span>
+                  <strong id="costo-frontal">$0.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Diseño Trasero -->
+            <div class="diseno-ubicacion">
+              <div class="ubicacion-header">
+                <input type="checkbox" id="tiene-diseno-trasero">
+                <label for="tiene-diseno-trasero" class="ubicacion-label">🔴 Diseño Trasero</label>
+              </div>
+              <div class="ubicacion-inputs" id="inputs-trasero" style="display: none;">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="ancho-trasero">Ancho (cm)</label>
+                    <input type="number" id="ancho-trasero" value="28" step="0.1" min="0">
+                  </div>
+                  <div class="form-group">
+                    <label for="alto-trasero">Alto (cm)</label>
+                    <input type="number" id="alto-trasero" value="35" step="0.1" min="0">
+                  </div>
+                </div>
+                <div class="cost-mini-result">
+                  <span>Costo película trasero:</span>
+                  <strong id="costo-trasero">$0.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Diseño Manga Izquierda -->
+            <div class="diseno-ubicacion">
+              <div class="ubicacion-header">
+                <input type="checkbox" id="tiene-diseno-manga-izq">
+                <label for="tiene-diseno-manga-izq" class="ubicacion-label">🟡 Manga Izquierda</label>
+              </div>
+              <div class="ubicacion-inputs" id="inputs-manga-izq" style="display: none;">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="ancho-manga-izq">Ancho (cm)</label>
+                    <input type="number" id="ancho-manga-izq" value="8" step="0.1" min="0">
+                  </div>
+                  <div class="form-group">
+                    <label for="alto-manga-izq">Alto (cm)</label>
+                    <input type="number" id="alto-manga-izq" value="10" step="0.1" min="0">
+                  </div>
+                </div>
+                <div class="cost-mini-result">
+                  <span>Costo película manga izq:</span>
+                  <strong id="costo-manga-izq">$0.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Diseño Manga Derecha -->
+            <div class="diseno-ubicacion">
+              <div class="ubicacion-header">
+                <input type="checkbox" id="tiene-diseno-manga-der">
+                <label for="tiene-diseno-manga-der" class="ubicacion-label">🟢 Manga Derecha</label>
+              </div>
+              <div class="ubicacion-inputs" id="inputs-manga-der" style="display: none;">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="ancho-manga-der">Ancho (cm)</label>
+                    <input type="number" id="ancho-manga-der" value="8" step="0.1" min="0">
+                  </div>
+                  <div class="form-group">
+                    <label for="alto-manga-der">Alto (cm)</label>
+                    <input type="number" id="alto-manga-der" value="10" step="0.1" min="0">
+                  </div>
+                </div>
+                <div class="cost-mini-result">
+                  <span>Costo película manga der:</span>
+                  <strong id="costo-manga-der">$0.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Total de Película -->
+            <div class="cost-result" style="margin-top: 20px;">
+              <span>💰 TOTAL Película (todas las ubicaciones):</span>
+              <strong id="costo-pelicula-calculado">$0.00</strong>
+            </div>
+          </div>
+
+          <!-- Total Impresión -->
+          <div class="cost-result-total">
+            <span>✨ TOTAL COSTO IMPRESIÓN DTF:</span>
+            <strong id="costo-impresion-total">$0.00</strong>
+          </div>
+        </section>
+
+        <!-- 3. OTROS COSTOS VARIABLES -->
+        <section class="card">
+          <h2>📦 3. Otros Costos Variables</h2>
+          <div class="form-group">
+            <label for="costo-empaque">Empaque y etiquetas (MXN)</label>
+            <input type="number" id="costo-empaque" value="5" step="0.01" min="0">
+            <small>Bolsa, hang tag, stickers, etc.</small>
+          </div>
+          <div class="form-group">
+            <label for="costo-mano-obra">Mano de obra directa (MXN)</label>
+            <input type="number" id="costo-mano-obra" value="10" step="0.01" min="0">
+            <small>Tiempo dedicado × tu costo por hora</small>
+          </div>
+          <div class="form-group">
+            <label for="costo-otros">Otros consumibles (MXN)</label>
+            <input type="number" id="costo-otros" value="3" step="0.01" min="0">
+            <small>Materiales adicionales varios</small>
+          </div>
+          <div class="form-group">
+            <label for="merma">Merma / Desperdicio (%)</label>
+            <input type="number" id="merma" value="3" step="0.1" min="0" max="100">
+            <small>Porcentaje de piezas perdidas o defectuosas</small>
+          </div>
+        </section>
+
+        <!-- 4. COSTOS FIJOS -->
+        <section class="card">
+          <h2>🏢 4. Costos Fijos Mensuales</h2>
+          <div class="form-group">
+            <label for="costos-fijos-total">Total costos fijos mensuales (MXN)</label>
+            <input type="number" id="costos-fijos-total" value="15000" step="0.01" min="0">
+            <small>Renta + Luz + Internet + Sueldos + Depreciación + Software, etc.</small>
+          </div>
+          <div class="form-group">
+            <label for="unidades-esperadas">Unidades mensuales esperadas</label>
+            <input type="number" id="unidades-esperadas" value="300" step="1" min="1">
+            <small>Producción realista mensual (mejor ser conservador)</small>
+          </div>
+        </section>
+
+        <!-- 5. MARGEN DE UTILIDAD -->
+        <section class="card">
+          <h2>💰 5. Margen de Utilidad</h2>
+          <div class="form-group">
+            <label for="margen-objetivo">Margen de ganancia objetivo (%)</label>
+            <input type="number" id="margen-objetivo" value="35" step="0.1" min="0" max="100">
+            <small>Mayorista: 20-25% | Estándar: 30-40% | Premium: 50-60%</small>
+          </div>
+        </section>
+
+        <!-- Botón de Cálculo -->
+        <button class="btn-calculate" onclick="calcular()">Calcular Precios</button>
+      </div>
+
+      <!-- Panel de Resultados -->
+      <div class="results-panel">
+        <!-- Resumen de Costos -->
+        <section class="card results-card">
+          <h2>📋 Resumen de Costos</h2>
+          <div class="result-item">
+            <span class="result-label">Costo Variable Unitario (CVU):</span>
+            <span class="result-value" id="cvu">$0.00</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">CVU Ajustado por Merma:</span>
+            <span class="result-value" id="cvu-ajustado">$0.00</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Costo Fijo Unitario (CFU):</span>
+            <span class="result-value" id="cfu">$0.00</span>
+          </div>
+          <div class="result-item highlight">
+            <span class="result-label">Costo Total Unitario (CTU):</span>
+            <span class="result-value" id="ctu">$0.00</span>
+          </div>
+        </section>
+
+        <!-- Precio y Utilidad -->
+        <section class="card results-card">
+          <h2>💵 Precio Sugerido</h2>
+          <div class="result-item highlight success">
+            <span class="result-label">Precio de Venta:</span>
+            <span class="result-value" id="precio-venta">$0.00</span>
+          </div>
+          <div class="result-item highlight success">
+            <span class="result-label">Utilidad por Unidad:</span>
+            <span class="result-value" id="utilidad-unitaria">$0.00</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Margen Real (%):</span>
+            <span class="result-value" id="margen-real">0%</span>
+          </div>
+        </section>
+
+        <!-- Punto de Equilibrio -->
+        <section class="card results-card">
+          <h2>⚖️ Punto de Equilibrio</h2>
+          <div class="result-item highlight info">
+            <span class="result-label">Unidades necesarias al mes:</span>
+            <span class="result-value" id="punto-equilibrio">0</span>
+          </div>
+          <small class="info-text">Ventas mensuales mínimas para cubrir costos fijos</small>
+        </section>
+
+        <!-- Tabla de Descuentos por Volumen -->
+        <section class="card results-card">
+          <h2>📊 Tabla de Precios por Volumen</h2>
+          <div class="form-group">
+            <label>Define descuentos por volumen:</label>
+            <div class="volume-inputs">
+              <div class="volume-input-group">
+                <input type="number" id="vol-1-qty" value="12" min="1" placeholder="Cant.">
+                <span>uds →</span>
+                <input type="number" id="vol-1-desc" value="0" min="0" max="100" step="1" placeholder="Desc %">
+                <span>%</span>
+              </div>
+              <div class="volume-input-group">
+                <input type="number" id="vol-2-qty" value="24" min="1" placeholder="Cant.">
+                <span>uds →</span>
+                <input type="number" id="vol-2-desc" value="10" min="0" max="100" step="1" placeholder="Desc %">
+                <span>%</span>
+              </div>
+              <div class="volume-input-group">
+                <input type="number" id="vol-3-qty" value="50" min="1" placeholder="Cant.">
+                <span>uds →</span>
+                <input type="number" id="vol-3-desc" value="15" min="0" max="100" step="1" placeholder="Desc %">
+                <span>%</span>
+              </div>
+              <div class="volume-input-group">
+                <input type="number" id="vol-4-qty" value="100" min="1" placeholder="Cant.">
+                <span>uds →</span>
+                <input type="number" id="vol-4-desc" value="20" min="0" max="100" step="1" placeholder="Desc %">
+                <span>%</span>
+              </div>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="volume-table" id="volume-table">
+              <thead>
+                <tr>
+                  <th>Cantidad</th>
+                  <th>Descuento</th>
+                  <th>Precio Unitario</th>
+                  <th>Total</th>
+                  <th>Utilidad Total</th>
+                </tr>
+              </thead>
+              <tbody id="volume-table-body">
+                <!-- Se llenará dinámicamente -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <p>💡 Tip: Ajusta tus costos y márgenes en tiempo real para encontrar el precio óptimo</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
