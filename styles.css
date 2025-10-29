@@ -29,8 +29,8 @@ body {
     background: #f3f4f6;
     color: var(--text-primary);
     min-height: 100vh;
-    padding: 20px;
-    line-height: 1.6;
+    padding: 10px;
+    line-height: 1.4;
 }
 
 .container {
@@ -58,46 +58,267 @@ body {
 header {
     background: var(--primary);
     color: white;
-    padding: 40px 30px;
+    padding: 15px 15px;
     text-align: center;
 }
 
 header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
+    font-size: 1.5rem;
+    margin-bottom: 5px;
     font-weight: 700;
 }
 
 .subtitle {
-    font-size: 1.1rem;
+    font-size: 0.9rem;
     opacity: 0.95;
     font-weight: 400;
 }
 
 .main-content {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    padding: 30px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 12px;
+    max-width: 100%;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1400px) {
+    .main-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
     .main-content {
         grid-template-columns: 1fr;
     }
 }
 
-.input-panel,
-.results-panel {
+/* Columnas */
+.column {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 10px;
+}
+
+/* Resultados compactos en grid */
+.results-card-compact {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 2px solid var(--primary);
+}
+
+.results-grid-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.result-box-single {
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px solid var(--info);
+    margin-bottom: 10px;
+}
+
+.result-box {
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.result-box:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.result-box.highlight-box {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, #fff 0%, #eff6ff 100%);
+}
+
+.result-label-compact {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.result-value-compact {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.result-value-compact.success {
+    color: var(--success);
+}
+
+/* Detalles colapsables */
+.details-section {
+    margin-top: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+}
+
+.details-section summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary);
+    font-size: 0.9rem;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+    list-style: none;
+    user-select: none;
+}
+
+.details-section summary::-webkit-details-marker {
+    display: none;
+}
+
+.details-section summary::before {
+    content: "▶ ";
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.details-section[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.details-section summary:hover {
+    background: rgba(26, 86, 219, 0.1);
+}
+
+.details-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px;
+    background: white;
+    border-radius: 6px;
+}
+
+.details-content-compact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px;
+    background: white;
+    border-radius: 6px;
+}
+
+.result-item-compact {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--bg-main);
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.result-item-compact span:first-child {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.result-item-compact span:last-child {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Inputs de volumen compactos */
+.volume-inputs-compact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.volume-input-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-main);
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.volume-input-row input {
+    padding: 7px 10px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background: white;
+    flex: 0 0 70px;
+    font-weight: 600;
+}
+
+.volume-input-row input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.volume-input-row span {
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* Inputs de volumen para 3 columnas */
+.volume-inputs-compact-3col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.volume-input-row-mini {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-main);
+    padding: 6px;
+    border-radius: 6px;
+}
+
+.volume-input-row-mini input {
+    padding: 6px 8px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    background: white;
+    flex: 1;
+    font-weight: 600;
+    min-width: 0;
+}
+
+.volume-input-row-mini input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.volume-input-row-mini span {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    flex-shrink: 0;
 }
 
 .card {
     background: var(--bg-card);
     border-radius: 8px;
-    padding: 25px;
+    padding: 12px;
     box-shadow: var(--shadow);
     border: 1px solid var(--border);
     transition: box-shadow 0.2s;
@@ -114,10 +335,10 @@ header h1 {
 
 .subsection {
     background: white;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 15px;
-    border-left: 4px solid var(--primary);
+    padding: 8px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--primary);
 }
 
 .subsection:last-child {
@@ -140,37 +361,37 @@ header h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 16px;
+    padding: 10px 14px;
     background: #dbeafe;
-    border-radius: 8px;
-    margin-top: 15px;
+    border-radius: 6px;
+    margin-top: 12px;
     border: 2px solid #93c5fd;
 }
 
 .cost-result span {
     font-weight: 500;
     color: var(--text-primary);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
 }
 
 .cost-result strong {
-    font-size: 1.3rem;
+    font-size: 1.15rem;
     color: var(--primary);
 }
 
 .diseno-ubicacion {
     background: #f9fafb;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 12px;
+    padding: 8px;
+    border-radius: 5px;
+    margin-bottom: 8px;
     border: 1px solid var(--border);
 }
 
 .ubicacion-header {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 6px;
+    margin-bottom: 8px;
 }
 
 .ubicacion-header input[type="checkbox"] {
@@ -182,36 +403,36 @@ header h1 {
 
 .ubicacion-label {
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: var(--text-primary);
     cursor: pointer;
     margin: 0;
 }
 
 .ubicacion-inputs {
-    margin-top: 12px;
-    padding-left: 30px;
+    margin-top: 10px;
+    padding-left: 28px;
 }
 
 .cost-mini-result {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 12px;
+    padding: 7px 10px;
     background: white;
     border-radius: 6px;
-    margin-top: 10px;
+    margin-top: 8px;
     border: 1px solid var(--border);
 }
 
 .cost-mini-result span {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: var(--text-secondary);
     font-weight: 500;
 }
 
 .cost-mini-result strong {
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--primary);
     font-weight: 700;
 }
@@ -220,45 +441,45 @@ header h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 20px;
+    padding: 12px 16px;
     background: var(--primary);
-    border-radius: 8px;
-    margin-top: 20px;
+    border-radius: 6px;
+    margin-top: 15px;
     box-shadow: var(--shadow);
-    border: 3px solid var(--primary-dark);
+    border: 2px solid var(--primary-dark);
 }
 
 .cost-result-total span {
     font-weight: 600;
     color: white;
-    font-size: 1rem;
+    font-size: 0.95rem;
 }
 
 .cost-result-total strong {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     color: white;
 }
 
 .card h2 {
-    font-size: 1.4rem;
-    margin-bottom: 20px;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
     color: var(--text-primary);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     font-weight: 700;
 }
 
 .card h3 {
-    font-size: 1.1rem;
-    margin-bottom: 15px;
-    margin-top: 10px;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    margin-top: 6px;
     color: var(--primary);
     font-weight: 600;
 }
 
 .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
 .form-group:last-child {
@@ -268,18 +489,18 @@ header h1 {
 .form-group label {
     display: block;
     font-weight: 600;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     color: var(--text-primary);
-    font-size: 0.95rem;
-    line-height: 1.4;
+    font-size: 0.85rem;
+    line-height: 1.2;
 }
 
 .form-group input[type="number"] {
     width: 100%;
-    padding: 12px 16px;
+    padding: 8px 10px;
     border: 2px solid var(--border);
-    border-radius: 8px;
-    font-size: 1rem;
+    border-radius: 5px;
+    font-size: 0.9rem;
     transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
     background: white;
     font-weight: 500;
@@ -299,9 +520,10 @@ header h1 {
 
 .form-group small {
     display: block;
-    margin-top: 6px;
+    margin-top: 3px;
     color: var(--text-secondary);
-    font-size: 0.85rem;
+    font-size: 0.75rem;
+    line-height: 1.2;
 }
 
 .btn-calculate {
@@ -339,7 +561,7 @@ header h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 14px 0;
+    padding: 10px 0;
     border-bottom: 1px solid var(--border);
 }
 
@@ -350,25 +572,25 @@ header h1 {
 .result-label {
     font-weight: 500;
     color: var(--text-secondary);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
 }
 
 .result-value {
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: var(--text-primary);
 }
 
 .result-item.highlight {
     background: #eff6ff;
-    padding: 16px 18px;
-    border-radius: 8px;
-    margin: 10px 0;
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 8px 0;
     border: 2px solid var(--primary-light);
 }
 
 .result-item.highlight .result-value {
-    font-size: 1.4rem;
+    font-size: 1.25rem;
     font-weight: 800;
     color: var(--primary);
 }
@@ -403,26 +625,26 @@ header h1 {
 .volume-inputs {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-top: 12px;
+    gap: 8px;
+    margin-top: 10px;
 }
 
 .volume-input-group {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: var(--bg-main);
-    padding: 10px;
-    border-radius: 8px;
+    padding: 8px;
+    border-radius: 6px;
 }
 
 .volume-input-group input {
-    padding: 8px 12px;
+    padding: 7px 10px;
     border: 2px solid var(--border);
     border-radius: 6px;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     background: white;
-    flex: 0 0 80px;
+    flex: 0 0 75px;
 }
 
 .volume-input-group input:focus {
@@ -433,12 +655,12 @@ header h1 {
 .volume-input-group span {
     font-weight: 500;
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
 }
 
 .table-container {
     overflow-x: auto;
-    margin-top: 20px;
+    margin-top: 15px;
 }
 
 .volume-table {
@@ -455,16 +677,16 @@ header h1 {
 }
 
 .volume-table th {
-    padding: 14px 12px;
+    padding: 10px 10px;
     text-align: left;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
 }
 
 .volume-table td {
-    padding: 12px;
+    padding: 9px 10px;
     border-bottom: 1px solid var(--border);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
 }
 
 .volume-table tbody tr:hover {
@@ -477,16 +699,16 @@ header h1 {
 
 footer {
     background: var(--bg-card);
-    padding: 25px 30px;
+    padding: 10px 15px;
     text-align: center;
-    border-top: 3px solid var(--primary);
+    border-top: 2px solid var(--primary);
     color: var(--text-secondary);
     font-weight: 500;
 }
 
 footer p {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: 0.85rem;
 }
 
 /* Animaciones */

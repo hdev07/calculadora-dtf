@@ -1,8 +1,46 @@
 // Función principal de cálculo
 function calcular() {
+    // ===== CALCULAR COSTOS DE ENVÍO =====
+    
+    // Envío de playeras
+    let costoEnvioPorPlayera = 0;
+    const compraMayoreo = document.getElementById('compra-mayoreo').checked;
+    
+    if (compraMayoreo) {
+        const cantidadMayoreo = parseFloat(document.getElementById('cantidad-mayoreo').value) || 1;
+        const pagoEnvioPlayeras = document.getElementById('pago-envio-playeras').checked;
+        
+        if (pagoEnvioPlayeras) {
+            const costoEnvioPlayeras = parseFloat(document.getElementById('costo-envio-playeras').value) || 0;
+            costoEnvioPorPlayera = costoEnvioPlayeras / cantidadMayoreo;
+            document.getElementById('costo-envio-unitario-playera').textContent = formatMoney(costoEnvioPorPlayera);
+        } else {
+            document.getElementById('costo-envio-unitario-playera').textContent = '$0.00';
+        }
+    }
+    
+    // Envío de DTF
+    let costoEnvioPorMetroDTF = 0;
+    const pagoEnvioDTF = document.getElementById('pago-envio-dtf').checked;
+    
+    if (pagoEnvioDTF) {
+        const metrosDTFComprados = parseFloat(document.getElementById('metros-dtf-comprados').value) || 1;
+        const costoEnvioDTF = parseFloat(document.getElementById('costo-envio-dtf').value) || 0;
+        costoEnvioPorMetroDTF = costoEnvioDTF / metrosDTFComprados;
+        document.getElementById('costo-envio-unitario-dtf').textContent = formatMoney(costoEnvioPorMetroDTF);
+    } else {
+        document.getElementById('costo-envio-unitario-dtf').textContent = '$0.00';
+    }
+    
+    // Calcular costo final de prenda (base + envío)
+    const costoPrendaBase = parseFloat(document.getElementById('costo-prenda').value) || 0;
+    const costoPrendaFinal = costoPrendaBase + costoEnvioPorPlayera;
+    document.getElementById('costo-prenda-final').textContent = formatMoney(costoPrendaFinal);
+    
     // ===== CALCULAR COSTO DE PELÍCULA DTF POR UBICACIÓN =====
     const precioMetroDTF = parseFloat(document.getElementById('precio-metro-dtf').value) || 0;
-    const precioPorCmLineal = precioMetroDTF / 100;
+    const precioMetroDTFConEnvio = precioMetroDTF + costoEnvioPorMetroDTF;
+    const precioPorCmLineal = precioMetroDTFConEnvio / 100;
     
     let costoPeliculaTotal = 0;
     
@@ -60,7 +98,7 @@ function calcular() {
     document.getElementById('costo-impresion-total').textContent = formatMoney(costoImpresionTotal);
     
     // ===== OBTENER VALORES DE COSTOS VARIABLES =====
-    const costoPrenda = parseFloat(document.getElementById('costo-prenda').value) || 0;
+    const costoPrenda = costoPrendaFinal; // Usar el costo final con envío incluido
     const costoImpresion = costoImpresionTotal; // Usar el total calculado de DTF
     const costoEmpaque = parseFloat(document.getElementById('costo-empaque').value) || 0;
     const costoManoObra = parseFloat(document.getElementById('costo-mano-obra').value) || 0;
@@ -227,8 +265,17 @@ document.addEventListener('DOMContentLoaded', function() {
         toggleDiseno('tiene-diseno-manga-der', 'inputs-manga-der');
     });
     
-    document.getElementById('incluye-envio').addEventListener('change', function() {
-        toggleDiseno('incluye-envio', 'inputs-envio');
+    // Event listeners para mayoreo y envíos
+    document.getElementById('compra-mayoreo').addEventListener('change', function() {
+        toggleDiseno('compra-mayoreo', 'inputs-mayoreo');
+    });
+    
+    document.getElementById('pago-envio-playeras').addEventListener('change', function() {
+        toggleDiseno('pago-envio-playeras', 'inputs-envio-playeras');
+    });
+    
+    document.getElementById('pago-envio-dtf').addEventListener('change', function() {
+        toggleDiseno('pago-envio-dtf', 'inputs-envio-dtf');
     });
 
     // Calcular al cargar la página
